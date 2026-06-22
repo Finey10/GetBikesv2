@@ -1,0 +1,182 @@
+/* ============================================================
+   HERO SECTION ANIMATIONS  
+   Additional animation styles
+   ============================================================ */
+
+/* Orange glow line divider */
+.divider-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--clr-orange), transparent);
+  margin: 0;
+  opacity: 0.4;
+}
+
+/* Section spacing helpers */
+section { scroll-margin-top: 80px; }
+
+/* Shimmer loading skeleton */
+.skeleton {
+  background: linear-gradient(90deg, var(--clr-surface) 25%, var(--clr-surface2) 50%, var(--clr-surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Number counter animation */
+.count-up { font-variant-numeric: tabular-nums; }
+
+/* Floating action button */
+.fab {
+  position: fixed;
+  bottom: 32px;
+  left: 32px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fab-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+}
+
+.fab-btn:hover {
+  transform: scale(1.1);
+}
+
+.fab-whatsapp {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: white;
+}
+
+.fab-scroll-top {
+  background: var(--clr-surface2);
+  color: var(--clr-orange);
+  border: 1px solid var(--clr-border);
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transition);
+}
+
+.fab-scroll-top.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Progress bar */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--clr-orange), var(--clr-gold));
+  z-index: 9999;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.1s linear;
+}
+
+/* Section backgrounds */
+.section-bg-pattern {
+  background-image: 
+    radial-gradient(rgba(255,107,26,0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Highlight span */
+.text-highlight {
+  color: var(--clr-orange);
+}
+
+/* Card hover glow */
+.glow-on-hover {
+  transition: var(--transition), box-shadow 0.3s ease;
+}
+
+.glow-on-hover:hover {
+  box-shadow: 0 8px 40px rgba(255,107,26,0.2);
+}
+
+/* Animated border gradient */
+@keyframes borderRotate {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Delete button for merch items */
+.merch-delete-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(230,49,18,0.85);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  opacity: 0;
+  transition: var(--transition);
+  z-index: 2;
+}
+
+.merch-img-wrap:hover .merch-delete-btn {
+  opacity: 1;
+}
+
+/* WhatsApp tooltip */
+.fab-tooltip {
+  position: absolute;
+  left: 64px;
+  background: var(--clr-surface2);
+  color: var(--clr-white);
+  font-size: 0.8rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: var(--transition);
+  border: 1px solid var(--clr-border);
+}
+
+.fab-btn:hover + .fab-tooltip,
+.fab-btn:hover ~ .fab-tooltip {
+  opacity: 1;
+}
+
+/* Notification badge */
+.nav-notification {
+  position: relative;
+}
+
+.nav-notification::after {
+  content: '';
+  position: absolute;
+  top: 6px; right: 6px;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--clr-orange);
+  border: 1px solid var(--clr-bg);
+}
