@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Share your Get-Bikes service experience. Submit ratings and testimonials to help us improve.">
+  <title>Submit Feedback | Get-Bikes — Rider Reviews</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .feedback-hero {
+      position: relative;
+      padding: 140px 0 60px 0;
+      background: linear-gradient(180deg, rgba(255, 106, 0, 0.05) 0%, rgba(5, 5, 5, 0) 100%);
+      text-align: center;
+    }
+    .feedback-card {
+      max-width: 600px;
+      margin: 0 auto 100px auto;
+      padding: 40px;
+    }
+    .star-rating-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0 30px 0;
+    }
+    .star-btn {
+      font-size: 2.5rem;
+      color: var(--clr-border);
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+    .star-btn.hover, .star-btn.selected {
+      color: var(--clr-orange);
+      text-shadow: 0 0 10px rgba(255, 106, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar (components.js) -->
+<nav id="navbar" aria-label="Main Navigation"></nav>
+
+<!-- Hero -->
+<section class="feedback-hero">
+  <div class="container">
+    <span class="section-tag reveal">Rider Voice</span>
+    <h1 class="section-title reveal">Share Your <span class="gradient-text">Experience</span></h1>
+    <p class="section-subtitle reveal" style="margin: 0 auto;">
+      We read every piece of feedback to improve. Let us know how your doorstep or workshop service went.
+    </p>
+  </div>
+</section>
+
+<!-- Feedback Form -->
+<section class="feedback-sec">
+  <div class="container">
+    <div class="feedback-card glass-card reveal">
+      <form id="feedback-form">
+        
+        <div class="form-group" style="margin-bottom: 24px;">
+          <label class="form-label" for="fb-req-id">Request ID *</label>
+          <input type="text" class="form-input" id="fb-req-id" required placeholder="e.g. GB-250702-5432">
+          <span style="font-size:0.8rem;color:var(--clr-muted);margin-top:6px;display:block;">Required to link feedback to a completed service.</span>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 24px;">
+          <label class="form-label" for="fb-name">Your Name *</label>
+          <input type="text" class="form-input" id="fb-name" required placeholder="Enter your name">
+        </div>
+
+        <div class="form-group" style="text-align:center;">
+          <label class="form-label">Service Rating *</label>
+          <div class="star-rating-container" id="star-rating">
+            <span class="star-btn" data-value="1">★</span>
+            <span class="star-btn" data-value="2">★</span>
+            <span class="star-btn" data-value="3">★</span>
+            <span class="star-btn" data-value="4">★</span>
+            <span class="star-btn" data-value="5">★</span>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 30px;">
+          <label class="form-label" for="fb-comment">Comments & Review *</label>
+          <textarea class="form-textarea" id="fb-comment" required rows="5" placeholder="Tell us about the service quality, technician knowledge, and overall experience..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Submit Rider Review</button>
+      </form>
+
+      <!-- Success State -->
+      <div id="feedback-success" style="display:none;text-align:center;padding:20px;">
+        <span style="font-size:3rem;display:block;margin-bottom:15px;">🌟</span>
+        <h3 class="timeline-title" style="color:#00c853;font-size:1.5rem;margin-bottom:8px;">Thank You!</h3>
+        <p style="color:var(--clr-muted);font-size:0.95rem;line-height:1.6;">Your feedback has been submitted successfully. Verified customer reviews help maintain the highest service standards at Get-Bikes.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer (components.js) -->
+<footer id="footer" role="contentinfo"></footer>
+
+<!-- FAB -->
+<div class="fab" aria-label="Quick actions">
+  <button class="fab-btn fab-whatsapp" id="fab-whatsapp" aria-label="Contact on WhatsApp" title="Chat on WhatsApp">💬</button>
+  <button class="fab-btn fab-scroll-top" id="fab-scroll-top" aria-label="Scroll to top" title="Back to top">↑</button>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast" aria-live="polite" aria-label="Notifications"></div>
+
+<!-- Scripts -->
+<script type="module" src="js/firebase-config.js"></script>
+<script type="module" src="js/data-service.js"></script>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+<script type="module" src="js/pages/feedback.js"></script>
+
+</body>
+</html>

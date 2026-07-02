@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Requests | Get-Bikes Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <img src="../assets/logo1.jpg" alt="Get-Bikes" class="sidebar-logo">
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+      <a href="requests.html" class="nav-item active">🔧 Service Requests</a>
+      <a href="dealership.html" class="nav-item">🤝 Dealership Apps</a>
+      <a href="feedback.html" class="nav-item">⭐ Feedback</a>
+      <a href="vehicles.html" class="nav-item">🏍️ Vehicles</a>
+      <a href="products.html" class="nav-item">🧥 Merch & Gear</a>
+      <a href="services.html" class="nav-item">⚙️ Services</a>
+      <a href="settings.html" class="nav-item">⚙️ Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-outline btn-sm" style="width: 100%; border-color: rgba(255,255,255,0.1);" onclick="window.adminSignOut()">Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <div class="page-title" style="font-size: 1.4rem;">Service Requests</div>
+      <div style="display:flex; gap:10px;">
+        <select class="form-select" id="filter-status" style="width: 200px;">
+          <option value="all">All Statuses</option>
+          <option value="received">New (Received)</option>
+          <option value="manager_contacted">Manager Contacted</option>
+          <option value="scheduled">Scheduled</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="table-card">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID / Date</th>
+              <th>Customer</th>
+              <th>Service Details</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="requests-tbody">
+            <tr><td colspan="6" style="text-align:center;">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- View Request Modal -->
+  <div class="admin-modal-overlay" id="request-modal">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h2 class="admin-modal-title">Request Details</h2>
+        <button class="admin-modal-close">×</button>
+      </div>
+      <div class="admin-modal-body">
+        <div style="display:flex; justify-content:space-between; margin-bottom: 20px;">
+          <div>
+            <div style="font-family:var(--font-heading); font-size:1.5rem; color:var(--clr-white);" id="req-id"></div>
+            <div style="color:var(--clr-muted); font-size:0.9rem;" id="req-date"></div>
+          </div>
+          <div id="req-status-badge"></div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <div style="font-size:0.85rem; color:var(--clr-muted); text-transform:uppercase;">Customer</div>
+            <div style="font-weight:600; font-size:1.1rem; color:var(--clr-white); margin-bottom:4px;" id="req-name"></div>
+            <div id="req-phone" style="margin-bottom:2px;"></div>
+            <div id="req-email" style="color:var(--clr-muted);"></div>
+          </div>
+          <div>
+            <div style="font-size:0.85rem; color:var(--clr-muted); text-transform:uppercase;">Service</div>
+            <div style="font-weight:600; font-size:1.1rem; color:var(--clr-orange); margin-bottom:4px;" id="req-service"></div>
+            <div id="req-location" style="margin-bottom:2px;"></div>
+            <div id="req-bike" style="color:var(--clr-muted);"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px; background:rgba(0,0,0,0.2); padding:16px; border-radius:8px; border:1px solid rgba(255,255,255,0.05);">
+          <div style="font-size:0.85rem; color:var(--clr-muted); text-transform:uppercase; margin-bottom:8px;">Customer Message / Address</div>
+          <p id="req-message" style="margin:0; line-height:1.5; color:var(--clr-white);"></p>
+        </div>
+
+        <div style="margin-top:24px;">
+          <label class="form-label">Update Status</label>
+          <div style="display:flex; gap:10px;">
+            <select class="form-select" id="update-status-select" style="flex:1;">
+              <option value="received">Received</option>
+              <option value="manager_contacted">Manager Contacted</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="completed">Completed</option>
+            </select>
+            <button class="btn btn-primary" id="update-status-btn">Update</button>
+          </div>
+          <p style="font-size:0.8rem; color:var(--clr-muted); margin-top:8px;">
+            Updating status reflects immediately on the customer's "Track My Request" page.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="../js/firebase-config.js"></script>
+  <script type="module" src="js/admin-auth.js"></script>
+  <script type="module" src="js/admin-app.js"></script>
+  <script type="module">
+    import { db } from '../js/firebase-config.js';
+    import { collection, query, getDocs, orderBy, doc, updateDoc, serverTimestamp, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+    let allRequests = [];
+    let currentRequestId = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadRequests();
+      
+      document.getElementById('filter-status').addEventListener('change', renderRequests);
+      
+      document.getElementById('update-status-btn').addEventListener('click', async () => {
+        if (!currentRequestId) return;
+        const newStatus = document.getElementById('update-status-select').value;
+        const btn = document.getElementById('update-status-btn');
+        btn.disabled = true;
+        btn.textContent = '...';
+        
+        try {
+          const reqDoc = allRequests.find(r => r.requestId === currentRequestId);
+          if (reqDoc) {
+            await updateDoc(doc(db, 'service_requests', reqDoc.id), {
+              status: newStatus,
+              updatedAt: serverTimestamp()
+            });
+            reqDoc.status = newStatus;
+            window.showToast('Status updated successfully', 'success');
+            renderRequests();
+            window.closeModal('request-modal');
+          }
+        } catch (err) {
+          window.showToast('Failed to update status', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Update';
+        }
+      });
+    });
+
+    async function loadRequests() {
+      try {
+        const q = query(collection(db, 'service_requests'), orderBy('createdAt', 'desc'));
+        const snap = await getDocs(q);
+        allRequests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderRequests();
+      } catch (err) {
+        console.error(err);
+        document.getElementById('requests-tbody').innerHTML = '<tr><td colspan="6" style="text-align:center; color:#FF3B30;">Error loading requests</td></tr>';
+      }
+    }
+
+    function renderRequests() {
+      const tbody = document.getElementById('requests-tbody');
+      const filter = document.getElementById('filter-status').value;
+      
+      const filtered = filter === 'all' ? allRequests : allRequests.filter(r => r.status === filter);
+      
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No requests found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = '';
+      filtered.forEach(data => {
+        let badgeClass = 'badge-new';
+        if (data.status === 'manager_contacted') badgeClass = 'badge-contacted';
+        else if (data.status === 'scheduled') badgeClass = 'badge-scheduled';
+        else if (data.status === 'completed') badgeClass = 'badge-completed';
+
+        const serviceInfo = [
+          data.service || data.queryType || 'General',
+          data.bikeModel ? `(${data.bikeModel})` : ''
+        ].filter(Boolean).join(' ');
+
+        const locationInfo = data.location || (data.delivery_address ? 'Delivery' : 'N/A');
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <div style="font-weight: 600; color: var(--clr-white);">${data.requestId}</div>
+            <div style="font-size: 0.8rem; color: var(--clr-muted);">${window.formatDate(data.createdAt)}</div>
+          </td>
+          <td>
+            <div>${data.customerName || data.name}</div>
+            <div style="font-size: 0.8rem; color: var(--clr-muted);">${data.phone}</div>
+          </td>
+          <td>${serviceInfo}</td>
+          <td>${locationInfo}</td>
+          <td><span class="badge ${badgeClass}">${(data.status||'received').replace('_', ' ')}</span></td>
+          <td>
+            <button class="btn-icon" onclick="viewRequest('${data.requestId}')" title="View details">👁️</button>
+            <button class="btn-icon btn-icon-danger" onclick="deleteRequest('${data.id}')" title="Delete">🗑️</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    window.viewRequest = (reqId) => {
+      const data = allRequests.find(r => r.requestId === reqId);
+      if (!data) return;
+      currentRequestId = reqId;
+
+      document.getElementById('req-id').textContent = data.requestId;
+      document.getElementById('req-date').textContent = window.formatDate(data.createdAt);
+      
+      document.getElementById('req-name').textContent = data.customerName || data.name || 'N/A';
+      document.getElementById('req-phone').innerHTML = data.phone ? `<a href="tel:${data.phone}" style="color:var(--clr-orange);">${data.phone}</a>` : 'N/A';
+      document.getElementById('req-email').innerHTML = data.email ? `<a href="mailto:${data.email}" style="color:var(--clr-text);">${data.email}</a>` : '';
+      
+      document.getElementById('req-service').textContent = data.service || data.queryType || 'General';
+      document.getElementById('req-location').innerHTML = data.location ? `📍 ${data.location}` : '';
+      document.getElementById('req-bike').textContent = data.bikeModel ? `🏍️ ${data.bikeModel}` : '';
+      
+      let msg = data.message || '';
+      if (data.delivery_address) {
+        msg = `<b>Delivery Address:</b> ${data.delivery_address}<br><br>` + msg;
+      }
+      if (data.preferred_date) {
+        msg = `<b>Preferred Date:</b> ${data.preferred_date}<br><br>` + msg;
+      }
+      document.getElementById('req-message').innerHTML = msg || 'No additional message.';
+
+      let badgeClass = 'badge-new';
+      if (data.status === 'manager_contacted') badgeClass = 'badge-contacted';
+      else if (data.status === 'scheduled') badgeClass = 'badge-scheduled';
+      else if (data.status === 'completed') badgeClass = 'badge-completed';
+      document.getElementById('req-status-badge').innerHTML = `<span class="badge ${badgeClass}">${(data.status||'received').replace('_', ' ')}</span>`;
+      
+      document.getElementById('update-status-select').value = data.status || 'received';
+
+      window.openModal('request-modal');
+    };
+
+    window.deleteRequest = async (id) => {
+      if (confirm('Are you sure you want to delete this request? This cannot be undone.')) {
+        try {
+          await deleteDoc(doc(db, 'service_requests', id));
+          window.showToast('Request deleted.', 'success');
+          allRequests = allRequests.filter(r => r.id !== id);
+          renderRequests();
+        } catch (err) {
+          window.showToast('Error deleting request.', 'error');
+        }
+      }
+    };
+  </script>
+</body>
+</html>

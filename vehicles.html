@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the dynamic line of petrol and electric two-wheelers at Get-Bikes. Honda, TVS, Hero, Suzuki, KTM and our proprietary EV models like GB07.">
+  <title>Our Vehicles | Get-Bikes — Ride the Future</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .vehicles-hero {
+      position: relative;
+      padding: 140px 0 60px 0;
+      background: linear-gradient(180deg, rgba(255, 106, 0, 0.05) 0%, rgba(5, 5, 5, 0) 100%);
+      text-align: center;
+    }
+    .filter-section {
+      margin-bottom: 40px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .brand-chip {
+      padding: 6px 16px;
+      font-size: 0.85rem;
+      border: 1px solid var(--clr-glass-border);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--clr-muted);
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: var(--font-heading);
+      text-transform: uppercase;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    .brand-chip.active, .brand-chip:hover {
+      border-color: var(--clr-orange);
+      color: var(--clr-orange);
+      background: rgba(255, 106, 0, 0.05);
+    }
+    .vehicles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+      margin-bottom: 80px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar (components.js) -->
+<nav id="navbar" aria-label="Main Navigation"></nav>
+
+<!-- Hero -->
+<section class="vehicles-hero">
+  <div class="container">
+    <span class="section-tag reveal">Inventory</span>
+    <h1 class="section-title reveal">Unleash the <span class="gradient-text">Adventure</span></h1>
+    <p class="section-subtitle reveal" style="margin: 0 auto;">
+      Filter through high-performance petrol machines and cutting-edge electric models. Built to deliver ultimate riding dynamics.
+    </p>
+  </div>
+</section>
+
+<!-- Filters & Cards -->
+<section class="vehicles-list-sec">
+  <div class="container">
+    
+    <div class="filter-section">
+      <!-- Type Filter -->
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="petrol">Petrol</button>
+        <button class="filter-btn" data-filter="electric">Electric</button>
+        <button class="filter-btn" data-filter="featured">Featured</button>
+      </div>
+
+      <!-- Brand Filter -->
+      <div class="brand-filter-group" id="brand-filters">
+        <button class="brand-chip active" data-brand="all">All Brands</button>
+        <button class="brand-chip" data-brand="Honda">Honda</button>
+        <button class="brand-chip" data-brand="TVS">TVS</button>
+        <button class="brand-chip" data-brand="Hero">Hero</button>
+        <button class="brand-chip" data-brand="Suzuki">Suzuki</button>
+        <button class="brand-chip" data-brand="Bajaj">Bajaj</button>
+        <button class="brand-chip" data-brand="Triumph">Triumph</button>
+        <button class="brand-chip" data-brand="KTM">KTM</button>
+        <button class="brand-chip" data-brand="Get-Bikes">Get-Bikes</button>
+      </div>
+    </div>
+
+    <!-- Vehicles Grid -->
+    <div class="vehicles-grid" id="vehicles-grid">
+      <!-- Injected dynamically from Firestore -->
+      <div class="merch-empty" style="grid-column: 1 / -1; min-height: 250px;">
+        <p>Initializing vehicle list...</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer (components.js) -->
+<footer id="footer" role="contentinfo"></footer>
+
+<!-- FAB (Floating Action Buttons) -->
+<div class="fab" aria-label="Quick actions">
+  <button class="fab-btn fab-whatsapp" id="fab-whatsapp" aria-label="Contact on WhatsApp" title="Chat on WhatsApp">💬</button>
+  <button class="fab-btn fab-scroll-top" id="fab-scroll-top" aria-label="Scroll to top" title="Back to top">↑</button>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast" aria-live="polite" aria-label="Notifications"></div>
+
+<!-- Scripts -->
+<script type="module" src="js/firebase-config.js"></script>
+<script type="module" src="js/data-service.js"></script>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+<script type="module" src="js/pages/vehicles.js"></script>
+
+</body>
+</html>

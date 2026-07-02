@@ -3,23 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="GetBikes — Premium Motorcycle Dealership in Madya, Mysore & Bangalore. Explore top bikes, exclusive merchandise, and raise service queries online.">
-  <meta name="keywords" content="motorcycle dealership, bikes Mysore, bikes Bangalore, bike servicing, GetBikes, two wheeler dealership">
-  <meta property="og:title" content="GetBikes — Premium Motorcycle Dealership">
-  <meta property="og:description" content="Your ultimate riding destination in Madya, Mysore & Bangalore.">
+  <meta name="description" content="Get-Bikes — Premium Motorcycle Dealership in Bangalore, Mysore & Mandya. Explore top bikes, exclusive merchandise, and schedule service.">
+  <meta name="keywords" content="motorcycle dealership, bikes Mysore, bikes Bangalore, bike servicing, Get-Bikes, two wheeler dealership">
+  <meta property="og:title" content="Get-Bikes — Premium Motorcycle Dealership">
+  <meta property="og:description" content="Your ultimate riding destination in Bangalore, Mysore & Mandya.">
   <meta property="og:type" content="website">
-  <title>GetBikes | Premium Motorcycle Dealership — Madya · Mysore · Bangalore</title>
+  <title>Get-Bikes | Premium Motorcycle Dealership — Bangalore · Mysore · Mandya</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/animations.css">
   <style>
-    /* Shake animation for wrong PIN */
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
-      60% { transform: translateX(-6px); }
-      80% { transform: translateX(6px); }
-    }
 
     /* Logo image styles */
     .nav-logo-img {
@@ -37,13 +29,7 @@
       margin-bottom: 16px;
     }
 
-    /* Hero background using real image */
-    #hero .hero-bg {
-      background-image: url('assets/outlet-night.jpg');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
+
 
     /* About section real showroom image */
     .about-img-main {
@@ -88,17 +74,21 @@
 <nav id="navbar" aria-label="Main Navigation">
   <div class="container">
     <div class="nav-inner">
-      <a href="#hero" class="nav-logo" aria-label="GetBikes Home">
-        <img src="assets/logo.jpg" alt="GetBikes Logo" class="nav-logo-img">
+      <a href="#hero" class="nav-logo" aria-label="Get-Bikes Home">
+        <img src="assets/logo1.jpg" alt="Get-Bikes Logo" class="nav-logo-img">
+        <div class="nav-logo-text">Get-<span>Bikes</span></div>
       </a>
 
       <ul class="nav-links" id="nav-links" role="list">
-        <li><a href="#hero"        class="nav-link" id="nav-home">Home</a></li>
-        <li><a href="#about"       class="nav-link" id="nav-about">About</a></li>
-        <li><a href="#bikes"       class="nav-link" id="nav-bikes">Bikes</a></li>
-        <li><a href="#locations"   class="nav-link" id="nav-locations">Locations</a></li>
-        <li><a href="#merchandise" class="nav-link" id="nav-merch">Merchandise</a></li>
-        <li><a href="#support"     class="nav-link nav-cta" id="nav-support">Raise Query</a></li>
+        <li><a href="#hero" class="nav-link active" id="nav-home">Home</a></li>
+        <li><a href="services.html" class="nav-link" id="nav-services">Services</a></li>
+        <li><a href="vehicles.html" class="nav-link" id="nav-vehicles">Vehicles</a></li>
+        <li><a href="how-it-works.html" class="nav-link" id="nav-hiw">How It Works</a></li>
+        <li><a href="riding-essentials.html" class="nav-link" id="nav-essentials">Essentials</a></li>
+        <li><a href="dealership.html" class="nav-link" id="nav-dealer">Dealership</a></li>
+        <li><a href="track.html" class="nav-link" id="nav-track">Track Request</a></li>
+        <li><a href="feedback.html" class="nav-link" id="nav-feedback">Feedback</a></li>
+        <li><a href="#support" class="nav-link nav-cta" id="nav-support">Schedule Service</a></li>
       </ul>
 
       <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
@@ -109,63 +99,65 @@
 </nav>
 
 <!-- ── HERO SECTION ───────────────────────────────────────────── -->
-<section id="hero" aria-label="Hero">
-  <div class="hero-bg"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-particles"></div>
-
-  <div class="container">
-    <div class="hero-content">
-      <div class="hero-badge">
-        <span class="hero-badge-dot"></span>
-        Now Open · 3 Locations Across Karnataka
-      </div>
-
-      <h1 class="hero-title">
-        Ride the
-        <span class="line2">Future.</span>
+<section class="hero" id="hero" aria-label="Hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-grid" id="heroGrid"></div>
+  <svg class="circuit-svg" viewBox="0 0 1280 800" preserveAspectRatio="none" aria-hidden="true">
+    <path class="ctrace" d="M0,120 H340 L390,170 H700 L740,120 H1280" />
+    <path class="ctrace" d="M0,640 H260 L300,600 H620 L670,650 H1000 L1050,600 H1280" />
+    <path class="ctrace" d="M900,0 V180 L950,220 V500" />
+    <circle class="cnode" cx="390" cy="170" r="3"/>
+    <circle class="cnode" cx="740" cy="120" r="3"/>
+    <circle class="cnode" cx="670" cy="650" r="3"/>
+    <circle class="cnode" cx="950" cy="220" r="3"/>
+  </svg>
+  <div class="spotlight" id="spotlight"></div>
+  <div id="particles"></div>
+  <div class="container hero-inner">
+    <div>
+      <div class="eyebrow"><span class="glitch-wrap" id="heroGlitch" data-text="BLR · MYS · MDY — NODES ONLINE">BLR · MYS · MDY — NODES ONLINE</span></div>
+      <h1 id="heroTitle">
+        <span class="split-line">Ride the</span>
+        <span class="split-line"><em>Future.</em></span>
       </h1>
-
-      <p class="hero-desc">
-        Karnataka's most trusted motorcycle dealership. From sleek sport bikes to rugged adventure tourers — we have the perfect machine for every rider.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="#bikes" class="btn btn-primary" id="hero-explore-btn">
-          🏍️ Explore Bikes
-        </a>
-        <a href="#support" class="btn btn-outline" id="hero-query-btn">
-          💬 Raise a Query
-        </a>
+      <p class="lead">Multi-brand motorcycles, EV scooters, and our own Get-Bikes EV line — with doorstep servicing handled by real people, not algorithms.</p>
+      <div class="hero-ctas">
+        <a href="vehicles.html" class="btn btn-primary magnetic">Explore Vehicles</a>
+        <a href="#support" class="btn btn-ghost magnetic">Schedule Service</a>
       </div>
-
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <div class="hero-stat-number count-up" data-count="2500" data-suffix="+">0+</div>
-          <div class="hero-stat-label">Bikes Sold</div>
+      <div class="hero-signal">
+        <div class="radar">
+          <div class="radar-ring"></div><div class="radar-ring"></div><div class="radar-ring"></div>
+          <div class="radar-core"></div>
         </div>
-        <div class="hero-stat">
-          <div class="hero-stat-number count-up" data-count="12" data-suffix=" Yrs">0</div>
-          <div class="hero-stat-label">In Business</div>
+        <div class="signal-chain">
+          <b>You request</b><span class="arrow">→</span><b>Manager reviews</b><span class="arrow">→</span><b>We call you</b><span class="arrow">→</span>Technician assigned
         </div>
-        <div class="hero-stat">
-          <div class="hero-stat-number count-up" data-count="3">0</div>
-          <div class="hero-stat-label">Showrooms</div>
+      </div>
+      <div class="telemetry" style="margin-top:18px;">
+        <span>LAT <b>12.9716°N</b></span>
+        <span>LNG <b>77.5946°E</b></span>
+        <span>NET <b class="blink">●</b> LIVE</span>
+        <span>FLEET <b>3</b> CITIES</span>
+      </div>
+    </div>
+    <div class="hero-card" id="heroCardWrap">
+      <div class="hero-card-inner hud-frame" id="heroCard">
+        <span class="hud-tag">SCAN: GB07</span>
+        <div class="gb-badge"><span>GET-BIKES EV DIVISION</span><span class="live">FEATURED</span></div>
+        <div class="gb-visual">
+          <div class="model">GB<span>07</span></div>
+          <div class="tag">ELECTRIC · FIRST OF THE LINE</div>
         </div>
-        <div class="hero-stat">
-          <div class="hero-stat-number count-up" data-count="98" data-suffix="%">0%</div>
-          <div class="hero-stat-label">Happy Riders</div>
+        <div class="gb-stats">
+          <div><div class="num" data-count="120">120</div><div class="lbl">Range (km)</div></div>
+          <div><div class="num" data-count="3">3</div><div class="lbl">Cities</div></div>
+          <div><div class="num" data-count="0">0</div><div class="lbl">Emissions</div></div>
         </div>
       </div>
     </div>
   </div>
-
-  <div class="hero-scroll-indicator" aria-hidden="true">
-    <div class="scroll-mouse">
-      <div class="scroll-wheel"></div>
-    </div>
-    <span>Scroll</span>
-  </div>
+  <div class="scroll-cue"><span>Scroll</span><div class="line"></div></div>
 </section>
 
 <!-- ── ANNOUNCEMENT TICKER ────────────────────────────────────── -->
@@ -176,322 +168,11 @@
     <span class="ticker-item">Home Delivery Available in Mysore & Bangalore</span>
     <span class="ticker-item">Test Ride at Any of Our 3 Showrooms</span>
     <span class="ticker-item">Exclusive Riding Gear at Our Merchandise Store</span>
-    <span class="ticker-item">Now Serving Madya · Mysore · Bangalore</span>
+    <span class="ticker-item">Now Serving Bangalore · Mysore · Mandya</span>
   </div>
 </div>
 
-<!-- ── ABOUT SECTION ──────────────────────────────────────────── -->
-<section id="about" aria-label="About GetBikes">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-text">
-        <span class="section-tag reveal">Our Story</span>
-        <h2 class="section-title reveal">
-          More Than a Dealership —<br>
-          <span class="gradient-text">A Rider's Home.</span>
-        </h2>
-        <p class="section-subtitle reveal">
-          Since 2012, GetBikes has been the heartbeat of the biker community across Karnataka. 
-          We don't just sell motorcycles — we build lasting relationships with every rider who walks through our doors.
-        </p>
 
-        <div class="about-features reveal">
-          <div class="about-feature">
-            <span class="about-feature-icon">🏆</span>
-            <div>
-              <div class="about-feature-title">Award-Winning Service</div>
-              <div class="about-feature-desc">Recognized dealership of the year 2023</div>
-            </div>
-          </div>
-          <div class="about-feature">
-            <span class="about-feature-icon">🔧</span>
-            <div>
-              <div class="about-feature-title">Expert Technicians</div>
-              <div class="about-feature-desc">Certified mechanics with 10+ years experience</div>
-            </div>
-          </div>
-          <div class="about-feature">
-            <span class="about-feature-icon">🚚</span>
-            <div>
-              <div class="about-feature-title">Home Delivery</div>
-              <div class="about-feature-desc">Your dream bike, delivered to your doorstep</div>
-            </div>
-          </div>
-          <div class="about-feature">
-            <span class="about-feature-icon">💰</span>
-            <div>
-              <div class="about-feature-title">Easy Finance</div>
-              <div class="about-feature-desc">Instant approval, low interest EMI options</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="about-image-wrap reveal-right">
-        <img
-          src="assets/showroom.jpg"
-          alt="GetBikes showroom — premium motorcycles"
-          class="about-img-main"
-          loading="lazy"
-        >
-        <div class="about-badge">
-          <div class="about-badge-num">12+</div>
-          <div class="about-badge-txt">Years of Excellence</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider-line"></div>
-
-<!-- ── BIKES SECTION ──────────────────────────────────────────── -->
-<section id="bikes" aria-label="Our Bikes">
-  <div class="container">
-    <div class="bikes-header">
-      <div>
-        <span class="section-tag reveal">Showroom</span>
-        <h2 class="section-title reveal">Find Your <span class="gradient-text">Perfect Ride</span></h2>
-      </div>
-      <div class="bikes-filter">
-        <button class="filter-btn active" data-filter="all" id="filter-all">All</button>
-        <button class="filter-btn" data-filter="sport" id="filter-sport">Sport</button>
-        <button class="filter-btn" data-filter="cruiser" id="filter-cruiser">Cruiser</button>
-        <button class="filter-btn" data-filter="adventure" id="filter-adventure">Adventure</button>
-        <button class="filter-btn" data-filter="commuter" id="filter-commuter">Commuter</button>
-        <button class="filter-btn" data-filter="electric" id="filter-electric">Electric</button>
-      </div>
-    </div>
-
-    <div class="bikes-grid" id="bikes-grid">
-
-      <!-- BIKE 1 -->
-      <article class="bike-card reveal" data-category="sport">
-        <div class="bike-img-wrap">
-          <img src="assets/bike1_sport.png" alt="Thunder RS 200 Sport Bike" loading="lazy">
-          <span class="bike-tag">New</span>
-        </div>
-        <div class="bike-info">
-          <h3 class="bike-name">Thunder RS 200</h3>
-          <div class="bike-category">Sport Bike</div>
-          <div class="bike-specs">
-            <div class="bike-spec">
-              <span class="bike-spec-val">199cc</span>
-              <span class="bike-spec-key">Engine</span>
-            </div>
-            <div class="bike-spec">
-              <span class="bike-spec-val">24 BHP</span>
-              <span class="bike-spec-key">Power</span>
-            </div>
-            <div class="bike-spec">
-              <span class="bike-spec-val">35 km/l</span>
-              <span class="bike-spec-key">Mileage</span>
-            </div>
-            <div class="bike-spec">
-              <span class="bike-spec-val">155 kg</span>
-              <span class="bike-spec-key">Weight</span>
-            </div>
-          </div>
-          <div class="bike-footer">
-            <div>
-              <div class="bike-price-label">Starting from</div>
-              <div class="bike-price">₹1,45,000</div>
-            </div>
-            <a href="#support" class="btn btn-sm btn-primary" id="bike1-enquire-btn">Enquire</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- BIKE 2 -->
-      <article class="bike-card reveal" data-category="cruiser" style="transition-delay:0.1s">
-        <div class="bike-img-wrap">
-          <img src="assets/bike2_cruiser.png" alt="Dark Knight 350 Cruiser" loading="lazy">
-          <span class="bike-tag">Popular</span>
-        </div>
-        <div class="bike-info">
-          <h3 class="bike-name">Dark Knight 350</h3>
-          <div class="bike-category">Cruiser</div>
-          <div class="bike-specs">
-            <div class="bike-spec">
-              <span class="bike-spec-val">346cc</span>
-              <span class="bike-spec-key">Engine</span>
-            </div>
-            <div class="bike-spec">
-              <span class="bike-spec-val">20 BHP</span>
-              <span class="bike-spec-key">Power</span>
-            </div>
-            <div class="bike-spec">
-              <span class="bike-spec-val">40 km/l</span>
-              <span class="bike-spec-key">Mileage</span>
-            </div>
-            <div class="bike-spec">
-              <span class="bike-spec-val">192 kg</span>
-              <span class="bike-spec-key">Weight</span>
-            </div>
-          </div>
-          <div class="bike-footer">
-            <div>
-              <div class="bike-price-label">Starting from</div>
-              <div class="bike-price">₹1,89,000</div>
-            </div>
-            <a href="#support" class="btn btn-sm btn-primary" id="bike2-enquire-btn">Enquire</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- BIKE 3 -->
-      <article class="bike-card reveal" data-category="adventure" style="transition-delay:0.2s">
-        <div class="bike-img-wrap">
-          <img src="assets/bike3_adventure.png" alt="Trailblazer 650 Adventure Bike" loading="lazy">
-          <span class="bike-tag">Hot</span>
-        </div>
-        <div class="bike-info">
-          <h3 class="bike-name">Trailblazer 650</h3>
-          <div class="bike-category">Adventure Tourer</div>
-          <div class="bike-specs">
-            <div class="bike-spec">
-              <span class="bike-spec-val">647cc</span>
-              <span class="bike-spec-key">Engine</span>
-            </div>
-            <div class="bike-spec">
-              <span class="bike-spec-val">47 BHP</span>
-              <span class="bike-spec-key">Power</span>
-            </div>
-            <div class="bike-spec">
-              <span class="bike-spec-val">28 km/l</span>
-              <span class="bike-spec-key">Mileage</span>
-            </div>
-            <div class="bike-spec">
-              <span class="bike-spec-val">213 kg</span>
-              <span class="bike-spec-key">Weight</span>
-            </div>
-          </div>
-          <div class="bike-footer">
-            <div>
-              <div class="bike-price-label">Starting from</div>
-              <div class="bike-price">₹3,25,000</div>
-            </div>
-            <a href="#support" class="btn btn-sm btn-primary" id="bike3-enquire-btn">Enquire</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- BIKE 4 — GB07 EV (using real asset) -->
-      <article class="bike-card reveal" data-category="electric" style="transition-delay:0.0s">
-        <div class="bike-img-wrap">
-          <img src="assets/gb07-ev.jpg" alt="GB07 Electric Bike" loading="lazy">
-          <span class="bike-tag bike-ev-highlight">⚡ Electric</span>
-        </div>
-        <div class="bike-info">
-          <h3 class="bike-name">GB07 Electric</h3>
-          <div class="bike-category">Electric · Zero Emission</div>
-          <div class="bike-specs">
-            <div class="bike-spec">
-              <span class="bike-spec-val">5 kW</span>
-              <span class="bike-spec-key">Motor</span>
-            </div>
-            <div class="bike-spec">
-              <span class="bike-spec-val">80 km/h</span>
-              <span class="bike-spec-key">Top Speed</span>
-            </div>
-            <div class="bike-spec">
-              <span class="bike-spec-val">120 km</span>
-              <span class="bike-spec-key">Range</span>
-            </div>
-            <div class="bike-spec">
-              <span class="bike-spec-val">145 kg</span>
-              <span class="bike-spec-key">Weight</span>
-            </div>
-          </div>
-          <div class="bike-footer">
-            <div>
-              <div class="bike-price-label">Starting from</div>
-              <div class="bike-price">₹95,000</div>
-            </div>
-            <a href="#support" class="btn btn-sm btn-primary" id="bike4-enquire-btn">Enquire</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- BIKE 5 -->
-      <article class="bike-card reveal" data-category="sport" style="transition-delay:0.1s">
-        <div class="bike-img-wrap">
-          <img src="assets/bike1_sport.png" alt="Blaze 400 Sport" loading="lazy">
-          <span class="bike-tag">Limited</span>
-        </div>
-        <div class="bike-info">
-          <h3 class="bike-name">Blaze 400</h3>
-          <div class="bike-category">Sport Naked</div>
-          <div class="bike-specs">
-            <div class="bike-spec">
-              <span class="bike-spec-val">373cc</span>
-              <span class="bike-spec-key">Engine</span>
-            </div>
-            <div class="bike-spec">
-              <span class="bike-spec-val">40 BHP</span>
-              <span class="bike-spec-key">Power</span>
-            </div>
-            <div class="bike-spec">
-              <span class="bike-spec-val">30 km/l</span>
-              <span class="bike-spec-key">Mileage</span>
-            </div>
-            <div class="bike-spec">
-              <span class="bike-spec-val">175 kg</span>
-              <span class="bike-spec-key">Weight</span>
-            </div>
-          </div>
-          <div class="bike-footer">
-            <div>
-              <div class="bike-price-label">Starting from</div>
-              <div class="bike-price">₹2,60,000</div>
-            </div>
-            <a href="#support" class="btn btn-sm btn-primary" id="bike5-enquire-btn">Enquire</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- BIKE 6 -->
-      <article class="bike-card reveal" data-category="adventure" style="transition-delay:0.2s">
-        <div class="bike-img-wrap">
-          <img src="assets/bike3_adventure.png" alt="Storm Rider 250 Adventure" loading="lazy">
-          <span class="bike-tag">New</span>
-        </div>
-        <div class="bike-info">
-          <h3 class="bike-name">Storm Rider 250</h3>
-          <div class="bike-category">Adventure</div>
-          <div class="bike-specs">
-            <div class="bike-spec">
-              <span class="bike-spec-val">249cc</span>
-              <span class="bike-spec-key">Engine</span>
-            </div>
-            <div class="bike-spec">
-              <span class="bike-spec-val">27 BHP</span>
-              <span class="bike-spec-key">Power</span>
-            </div>
-            <div class="bike-spec">
-              <span class="bike-spec-val">32 km/l</span>
-              <span class="bike-spec-key">Mileage</span>
-            </div>
-            <div class="bike-spec">
-              <span class="bike-spec-val">167 kg</span>
-              <span class="bike-spec-key">Weight</span>
-            </div>
-          </div>
-          <div class="bike-footer">
-            <div>
-              <div class="bike-price-label">Starting from</div>
-              <div class="bike-price">₹1,99,000</div>
-            </div>
-            <a href="#support" class="btn btn-sm btn-primary" id="bike6-enquire-btn">Enquire</a>
-          </div>
-        </div>
-      </article>
-
-    </div><!-- /bikes-grid -->
-  </div>
-</section>
-
-<div class="divider-line"></div>
 
 <!-- ── LOCATIONS SECTION ──────────────────────────────────────── -->
 <section id="locations" aria-label="Our Locations">
@@ -555,42 +236,15 @@
 
       <!-- BANGALORE -->
       <div class="location-card reveal" style="transition-delay:0.3s">
-        <img src="assets/outlet-night.jpg" alt="GetBikes Bangalore outlet" class="location-card-img" loading="lazy">
-        <div class="location-icon">📍</div>
-        <h3 class="location-name">Bangalore</h3>
-        <p class="location-address">
-          GetBikes, MG Road,<br>
-          Bengaluru, Karnataka — 560 001
-        </p>
-        <div class="location-hours">
-          🕘 Mon–Sat: 9:00 AM – 8:30 PM
-        </div>
-        <div class="location-hours">
-          🕙 Sunday: 10:00 AM – 6:00 PM
-        </div>
-        <div class="location-phone">
-          📞 +91 98765 00003
-        </div>
-        <a href="https://maps.google.com/?q=GetBikes+Bangalore+MG+Road" target="_blank" rel="noopener" class="location-map-btn" id="map-bangalore">
-          🗺️ Get Directions
-        </a>
-      </div>
-
-    </div><!-- /locations-grid -->
-  </div>
-</section>
-
-<div class="divider-line"></div>
-
-<!-- ── MERCHANDISE SECTION ────────────────────────────────────── -->
+        <img src="assets/outlet-night.jpg" alt="GetBikes Bangalore outlet" class="location-card-img" loading="laz<!-- ── MERCHANDISE SECTION ──────────────────────────────────── -->
 <section id="merchandise" aria-label="Merchandise">
   <div class="container">
     <div class="merch-header">
       <div>
-        <span class="section-tag reveal">GetBikes Store</span>
-        <h2 class="section-title reveal">Rider <span class="gradient-text">Merchandise</span></h2>
+        <span class="section-tag reveal">Get-Bikes Store</span>
+        <h2 class="section-title reveal">Riding <span class="gradient-text">Essentials</span></h2>
         <p class="section-subtitle reveal">
-          Gear up with authentic GetBikes riding apparel, accessories, and safety equipment.
+          Gear up with authentic Get-Bikes riding apparel, accessories, and safety equipment.
         </p>
       </div>
     </div>
@@ -599,71 +253,8 @@
     <div class="merch-grid" id="merch-grid">
       <!-- Populated by JavaScript -->
     </div>
-
-    <!-- Owner Panel Toggle -->
-    <div class="owner-panel-toggle">
-      <button class="owner-panel-toggle-btn" id="owner-panel-btn" aria-label="Owner merchandise panel">
-        🔐 Owner Panel — Manage Merchandise
-      </button>
-    </div>
-
-    <!-- Owner Merchandise Panel -->
-    <div id="owner-panel" role="region" aria-label="Owner merchandise management panel">
-      <div class="owner-panel-header">
-        <span style="font-size:1.5rem;">⚙️</span>
-        <div>
-          <div class="owner-panel-title">Add New Merchandise</div>
-          <div class="owner-panel-subtitle">New items appear instantly on the store. Items are saved to this browser.</div>
-        </div>
-      </div>
-
-      <form class="owner-form" id="owner-merch-form" novalidate>
-        <div class="form-group">
-          <label class="form-label" for="merch-name">Item Name *</label>
-          <input type="text" class="form-input" id="merch-name" placeholder="e.g. Racing Jacket" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="merch-price">Price *</label>
-          <input type="text" class="form-input" id="merch-price" placeholder="e.g. ₹1,499 or 1499" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="merch-category">Category *</label>
-          <select class="form-select" id="merch-category" required>
-            <option value="">Select Category</option>
-            <option value="Apparel">Apparel</option>
-            <option value="Safety">Safety Gear</option>
-            <option value="Accessories">Accessories</option>
-            <option value="Parts">Parts & Tools</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="merch-badge">Badge Label (optional)</label>
-          <input type="text" class="form-input" id="merch-badge" placeholder="e.g. New, Hot, Bestseller">
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="merch-emoji">Emoji (if no image)</label>
-          <input type="text" class="form-input" id="merch-emoji" placeholder="🧥 🪖 👕" maxlength="4">
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="merch-image-input">Product Image (optional)</label>
-          <input type="file" class="form-input" id="merch-image-input" accept="image/*" style="padding:8px 16px;">
-          <img id="merch-image-preview" style="display:none;margin-top:12px;width:80px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--clr-border);" alt="Preview">
-        </div>
-        <div class="form-group full-span">
-          <label class="form-label" for="merch-description">Description</label>
-          <textarea class="form-textarea" id="merch-description" placeholder="Brief description of the product..." rows="3"></textarea>
-        </div>
-        <div class="full-span" style="display:flex;gap:12px;flex-wrap:wrap;">
-          <button type="submit" class="btn btn-primary" id="add-merch-btn">➕ Add to Store</button>
-          <button type="button" class="btn btn-outline" onclick="document.getElementById('owner-panel').classList.remove('visible')">Close Panel</button>
-        </div>
-      </form>
-    </div><!-- /owner-panel -->
   </div>
-</section>
-
-<!-- ── PIN MODAL ──────────────────────────────────────────────── -->
+</section>────────────────────────────── -->
 <div class="modal-overlay" id="pin-modal-overlay" role="dialog" aria-modal="true" aria-label="Owner login">
   <div class="modal">
     <div class="modal-icon">🔐</div>
@@ -710,7 +301,7 @@
           <div class="support-info-card">
             <div class="support-info-icon">🚚</div>
             <div>
-              <div class="support-info-title">Home Delivery</div>
+              <div class="support-info-title">Doorstep Service</div>
               <div class="support-info-desc">We deliver your new motorcycle straight to your doorstep anywhere in Mysore & Bangalore.</div>
             </div>
           </div>
@@ -718,7 +309,7 @@
             <div class="support-info-icon">🏪</div>
             <div>
               <div class="support-info-title">On-Station Visit</div>
-              <div class="support-info-desc">Book a test ride or walk-in visit at Madya, Mysore, or Bangalore showrooms.</div>
+              <div class="support-info-desc">Request a test ride or walk-in visit at Bangalore, Mysore, or Mandya showrooms.</div>
             </div>
           </div>
           <div class="support-info-card">
@@ -741,8 +332,8 @@
 
       <!-- Right query form -->
       <div class="query-form-card reveal-right">
-        <h3 class="query-form-title">Raise a Query</h3>
-        <p class="query-form-sub">Fill in the form — we'll get back to you within 2 hours.</p>
+        <h3 class="query-form-title">Schedule Service</h3>
+        <p class="query-form-sub">Fill in the form — our manager will contact you shortly to confirm.</p>
 
         <!-- Query type chips -->
         <div style="margin-bottom:20px;">
@@ -768,7 +359,7 @@
 
         <!-- The form -->
         <form class="query-form" id="query-form" novalidate>
-          <input type="hidden" name="_subject" value="New GetBikes Query">
+          <input type="hidden" name="_subject" value="New Get-Bikes Service Request">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_template" value="table">
 
@@ -792,9 +383,9 @@
             <label class="form-label" for="q-station">Preferred Station</label>
             <select class="form-select" id="q-station" name="station">
               <option value="">Select a station</option>
-              <option value="Madya">📍 Madya Showroom</option>
+              <option value="Madya">📍 Mandya Showroom</option>
               <option value="Mysore">📍 Mysore Showroom (Flagship)</option>
-              <option value="Bangalore">📍 Bangalore Showroom (MG Road)</option>
+              <option value="Bangalore">📍 Bangalore Showroom </option>
             </select>
           </div>
 
@@ -832,9 +423,9 @@
         <!-- Success State -->
         <div class="form-success" id="query-success">
           <div class="form-success-icon">🎉</div>
-          <h3 class="form-success-title">Query Sent Successfully!</h3>
+          <h3 class="form-success-title">Request Sent Successfully!</h3>
           <p class="form-success-sub">
-            Our team will reach out to you within 2 business hours.<br>
+            Our manager will contact you shortly to confirm your service details.<br>
             You can also reach us directly on WhatsApp for instant support.
           </p>
           <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap;">
@@ -857,9 +448,12 @@
 
       <!-- Brand -->
       <div class="footer-brand">
-        <img src="assets/logo.jpg" alt="GetBikes Logo" class="footer-logo-img">
+        <div class="nav-logo" style="margin-bottom: 20px;">
+          <img src="assets/logo1.jpg" alt="Get-Bikes Logo" class="footer-logo-img" style="margin-bottom: 0;">
+          <div class="nav-logo-text">Get-<span>Bikes</span></div>
+        </div>
         <p class="footer-brand-desc">
-          Karnataka's most trusted motorcycle dealership since 2012. Serving riders across Madya, Mysore, and Bangalore with premium bikes, genuine parts, and expert service.
+          Karnataka's most trusted motorcycle dealership since 2012. Serving riders across Bangalore, Mysore, and Mandya with premium bikes, genuine parts, and expert service.
         </p>
         <div class="footer-socials">
           <a href="#" class="footer-social" id="footer-facebook" aria-label="Facebook" title="Facebook">f</a>
@@ -873,25 +467,25 @@
       <div>
         <h3 class="footer-col-title">Quick Links</h3>
         <ul class="footer-links">
-          <li><a href="#hero"        class="footer-link" id="footer-link-home">→ Home</a></li>
-          <li><a href="#about"       class="footer-link" id="footer-link-about">→ About Us</a></li>
-          <li><a href="#bikes"       class="footer-link" id="footer-link-bikes">→ Our Bikes</a></li>
-          <li><a href="#locations"   class="footer-link" id="footer-link-locations">→ Locations</a></li>
-          <li><a href="#merchandise" class="footer-link" id="footer-link-merch">→ Merchandise</a></li>
-          <li><a href="#support"     class="footer-link" id="footer-link-support">→ Customer Support</a></li>
+          <li><a href="index.html"        class="footer-link">→ Home</a></li>
+          <li><a href="services.html"     class="footer-link">→ Services</a></li>
+          <li><a href="vehicles.html"     class="footer-link">→ Vehicles</a></li>
+          <li><a href="how-it-works.html" class="footer-link">→ How It Works</a></li>
+          <li><a href="riding-essentials.html" class="footer-link">→ Riding Essentials</a></li>
+          <li><a href="dealership.html"   class="footer-link">→ Dealership</a></li>
         </ul>
       </div>
 
       <!-- Services -->
       <div>
-        <h3 class="footer-col-title">Services</h3>
+        <h3 class="footer-col-title">Our Services</h3>
         <ul class="footer-links">
-          <li><a href="#support" class="footer-link" id="footer-svc-service">→ Bike Servicing</a></li>
-          <li><a href="#support" class="footer-link" id="footer-svc-delivery">→ Home Delivery</a></li>
-          <li><a href="#support" class="footer-link" id="footer-svc-testride">→ Test Rides</a></li>
-          <li><a href="#support" class="footer-link" id="footer-svc-emi">→ EMI & Finance</a></li>
-          <li><a href="#support" class="footer-link" id="footer-svc-insurance">→ Insurance</a></li>
-          <li><a href="#support" class="footer-link" id="footer-svc-accessories">→ Accessories</a></li>
+          <li><a href="services.html" class="footer-link">→ Doorstep Service</a></li>
+          <li><a href="services.html" class="footer-link">→ Workshop Service</a></li>
+          <li><a href="services.html" class="footer-link">→ Engine Repairs</a></li>
+          <li><a href="services.html" class="footer-link">→ EV Servicing</a></li>
+          <li><a href="services.html" class="footer-link">→ Bike Wash</a></li>
+          <li><a href="track.html"    class="footer-link">→ Track Request</a></li>
         </ul>
       </div>
 
@@ -900,15 +494,15 @@
         <h3 class="footer-col-title">Contact</h3>
         <div class="footer-contact-item">
           <span>📍</span>
-          <span>Madya, Mysore & Bangalore, Karnataka</span>
+          <span>Bangalore, Mysore & Mandya, Karnataka</span>
         </div>
         <div class="footer-contact-item">
           <span>📞</span>
-          <span>+91 98765 00001 (Madya)<br>+91 98765 00002 (Mysore)<br>+91 98765 00003 (Bangalore)</span>
+          <span>+91 98765 00001 (Bangalore)<br>+91 98765 00002 (Mysore)<br>+91 98765 00003 (Mandya)</span>
         </div>
         <div class="footer-contact-item">
           <span>📧</span>
-          <span>dealer@getbikes.in</span>
+          <span>vlhnamte.11@gmail.com</span>
         </div>
         <div class="footer-contact-item">
           <span>🕘</span>
@@ -920,10 +514,10 @@
 
     <div class="footer-bottom">
       <p class="footer-copy">
-        © 2024 <span>GetBikes</span>. All rights reserved. Built with ❤️ for Riders.
+        © 2025 <span>Get-Bikes</span>. All rights reserved. Built with ❤️ for Riders.
       </p>
       <p class="footer-copy" style="font-size:0.8rem;">
-        Madya · Mysore · Bangalore
+        Bangalore · Mysore · Mandya
       </p>
     </div>
   </div>
@@ -950,30 +544,12 @@
 <div id="toast" aria-live="polite" aria-label="Notifications"></div>
 
 <!-- ── SCRIPTS ────────────────────────────────────────────────── -->
-<script src="js/main.js"></script>
-<script src="js/merchandise.js"></script>
+<script type="module" src="js/firebase-config.js"></script>
+<script type="module" src="js/data-service.js"></script>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/merchandise.js"></script>
 <script src="js/queries.js"></script>
-
-<!-- ── MERCHANDISE DEFAULT IMAGES OVERRIDE ───────────────────── -->
-<script>
-// Patch default merch items to use real product images
-window.addEventListener('DOMContentLoaded', () => {
-  const imageMap = {
-    'default-1': 'assets/jacket.jpg',
-    'default-2': 'assets/jacket2.jpg',
-    'default-3': 'assets/tshirt.jpg',
-    'default-4': 'assets/wallet.jpg',
-    'default-5': 'assets/cap.jpg',
-    'default-6': 'assets/jacket.jpg',
-  };
-  // Patch DEFAULT_MERCH images after load
-  if (typeof DEFAULT_MERCH !== 'undefined') {
-    DEFAULT_MERCH.forEach(item => {
-      if (imageMap[item.id]) item.image = imageMap[item.id];
-    });
-  }
-});
-</script>
+<script src="js/hero-anim.js"></script>
 
 </body>
 </html>

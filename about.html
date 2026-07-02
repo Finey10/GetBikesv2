@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read our journey. Founded in 2012, Get-Bikes has grown into Karnataka's premier two-wheeler dealership with showrooms in Mysore, Bangalore, and Mandya.">
+  <title>About Us | Get-Bikes — Driven by Passion</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .about-hero {
+      position: relative;
+      padding: 140px 0 60px 0;
+      background: linear-gradient(180deg, rgba(255, 106, 0, 0.05) 0%, rgba(5, 5, 5, 0) 100%);
+      text-align: center;
+    }
+    .about-sec {
+      padding: 40px 0 100px 0;
+    }
+    .about-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid var(--clr-orange);
+      border-radius: var(--radius-lg);
+      transform: translate(15px, 15px);
+      z-index: -1;
+      opacity: 0.5;
+    }
+    .about-info h2 {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--clr-white);
+      margin-bottom: 20px;
+    }
+    .about-info p {
+      color: var(--clr-muted);
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+    .vision-mission {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 80px;
+    }
+    .val-card {
+      padding: 40px 30px;
+    }
+    .val-title {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--clr-white);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .val-desc {
+      color: var(--clr-muted);
+      line-height: 1.7;
+    }
+    @media (max-width: 768px) {
+      .about-split, .vision-mission {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .about-img-wrap::after {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar (components.js) -->
+<nav id="navbar" aria-label="Main Navigation"></nav>
+
+<!-- Hero -->
+<section class="about-hero">
+  <div class="container">
+    <span class="section-tag reveal">Our Story</span>
+    <h1 class="section-title reveal">More Than a <span class="gradient-text">Dealership</span></h1>
+    <p class="section-subtitle reveal" style="margin: 0 auto;">
+      A community built by riders, for riders. Established in 2012 with a single mission: to redefine the two-wheeler ownership journey.
+    </p>
+  </div>
+</section>
+
+<!-- Story Details -->
+<section class="about-sec">
+  <div class="container">
+    
+    <div class="about-split">
+      <div class="about-img-wrap reveal-left">
+        <img src="assets/showroom.jpg" alt="Get-Bikes Showroom Floor" class="about-img-main" style="border-radius: var(--radius-lg);">
+      </div>
+      <div class="about-info reveal-right">
+        <h2>A Decade of Two-Wheeler Excellence</h2>
+        <p>
+          Founded in Mysore, Get-Bikes started as a small team with a big vision. We saw a gap in how service, transparency, and customer relationships were handled. We set out to build a digital-first, customer-focused ecosystem.
+        </p>
+        <p>
+          Today, we are operating showrooms and service hubs in Bangalore, Mysore, and Mandya. We serve thousands of happy riders, facilitating sales, premium accessories, and professional maintenance.
+        </p>
+        <p>
+          Whether you choose a petrol street fighter or one of our high-speed electric scooters, you are backed by our manager's personal commitment and certified technician support.
+        </p>
+      </div>
+    </div>
+
+    <!-- Vision & Mission -->
+    <div class="vision-mission">
+      <div class="val-card glass-card reveal-left">
+        <div class="val-title"><span style="color:var(--clr-orange);">🎯</span> Our Mission</div>
+        <p class="val-desc">
+          To provide unparalleled brand credibility, premium customer servicing, and quality riding gear to enthusiasts across Karnataka, guided by manual quality checkpoints and certified engineering.
+        </p>
+      </div>
+      <div class="val-card glass-card reveal-right">
+        <div class="val-title"><span style="color:var(--clr-gold);">👁️</span> Our Vision</div>
+        <p class="val-desc">
+          To accelerate the adoption of performance petrol bikes and future EV models while remaining the most transparent, trusted, and rider-centric ecosystem in Southern India.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer (components.js) -->
+<footer id="footer" role="contentinfo"></footer>
+
+<!-- FAB -->
+<div class="fab" aria-label="Quick actions">
+  <button class="fab-btn fab-whatsapp" id="fab-whatsapp" aria-label="Contact on WhatsApp" title="Chat on WhatsApp">💬</button>
+  <button class="fab-btn fab-scroll-top" id="fab-scroll-top" aria-label="Scroll to top" title="Back to top">↑</button>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast" aria-live="polite" aria-label="Notifications"></div>
+
+<!-- Scripts -->
+<script type="module" src="js/firebase-config.js"></script>
+<script type="module" src="js/data-service.js"></script>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+        el.classList.add('visible');
+      });
+    }, 100);
+  });
+</script>
+
+</body>
+</html>

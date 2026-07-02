@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Settings | Get-Bikes Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <img src="../assets/logo1.jpg" alt="Get-Bikes" class="sidebar-logo">
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+      <a href="requests.html" class="nav-item">🔧 Service Requests</a>
+      <a href="dealership.html" class="nav-item">🤝 Dealership Apps</a>
+      <a href="feedback.html" class="nav-item">⭐ Feedback</a>
+      <a href="vehicles.html" class="nav-item">🏍️ Vehicles</a>
+      <a href="products.html" class="nav-item">🧥 Merch & Gear</a>
+      <a href="services.html" class="nav-item">⚙️ Services</a>
+      <a href="settings.html" class="nav-item active">⚙️ Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-outline btn-sm" style="width: 100%; border-color: rgba(255,255,255,0.1);" onclick="window.adminSignOut()">Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <div class="page-title" style="font-size: 1.4rem;">Site Settings</div>
+      <button class="btn btn-primary btn-sm" id="save-settings-btn">Save Settings</button>
+    </header>
+
+    <div class="admin-content" style="max-width: 800px;">
+      
+      <!-- Stats -->
+      <div class="table-card" style="padding: 24px; margin-bottom: 24px;">
+        <h2 class="table-title" style="margin-bottom: 20px;">Homepage Stats</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="stat-bikes">Bikes Sold</label>
+            <input type="number" class="form-input" id="stat-bikes">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="stat-years">Years in Business</label>
+            <input type="number" class="form-input" id="stat-years">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="stat-showrooms">Showrooms</label>
+            <input type="number" class="form-input" id="stat-showrooms">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="stat-happiness">Happy Riders %</label>
+            <input type="number" class="form-input" id="stat-happiness">
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="table-card" style="padding: 24px; margin-bottom: 24px;">
+        <h2 class="table-title" style="margin-bottom: 20px;">Contact Information</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="contact-email">Public Email</label>
+            <input type="email" class="form-input" id="contact-email">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-whatsapp">WhatsApp Number (inc country code)</label>
+            <input type="text" class="form-input" id="contact-whatsapp">
+          </div>
+        </div>
+      </div>
+
+      <!-- Ticker -->
+      <div class="table-card" style="padding: 24px;">
+        <h2 class="table-title" style="margin-bottom: 20px;">Announcement Ticker</h2>
+        <p style="color:var(--clr-muted); font-size:0.85rem; margin-top:-10px; margin-bottom:20px;">Enter one announcement per line.</p>
+        <div class="form-group">
+          <textarea class="form-textarea" id="ticker-items" rows="6" placeholder="Free 1st Service...&#10;EMI Starting..."></textarea>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="toast" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="../js/firebase-config.js"></script>
+  <script type="module" src="js/admin-auth.js"></script>
+  <script type="module" src="js/admin-app.js"></script>
+  <script type="module">
+    import { db } from '../js/firebase-config.js';
+    import { doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+    const SETTINGS_DOC_ID = 'main';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSettings();
+      document.getElementById('save-settings-btn').addEventListener('click', saveSettings);
+    });
+
+    async function loadSettings() {
+      try {
+        const snap = await getDoc(doc(db, 'site_settings', SETTINGS_DOC_ID));
+        if (snap.exists()) {
+          const data = snap.data();
+          
+          if (data.stats) {
+            document.getElementById('stat-bikes').value = data.stats.bikesSold || '';
+            document.getElementById('stat-years').value = data.stats.years || '';
+            document.getElementById('stat-showrooms').value = data.stats.showrooms || '';
+            document.getElementById('stat-happiness').value = data.stats.satisfaction || '';
+          }
+          
+          document.getElementById('contact-email').value = data.contactEmail || '';
+          document.getElementById('contact-whatsapp').value = data.whatsappNumber || '';
+          
+          if (data.tickerItems && Array.isArray(data.tickerItems)) {
+            document.getElementById('ticker-items').value = data.tickerItems.join('\n');
+          }
+        }
+      } catch (err) {
+        console.error(err);
+        window.showToast('Error loading settings', 'error');
+      }
+    }
+
+    async function saveSettings() {
+      const btn = document.getElementById('save-settings-btn');
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+
+      const tickerLines = document.getElementById('ticker-items').value.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+
+      const data = {
+        stats: {
+          bikesSold: Number(document.getElementById('stat-bikes').value) || 2500,
+          years: Number(document.getElementById('stat-years').value) || 12,
+          showrooms: Number(document.getElementById('stat-showrooms').value) || 3,
+          satisfaction: Number(document.getElementById('stat-happiness').value) || 98
+        },
+        contactEmail: document.getElementById('contact-email').value.trim(),
+        whatsappNumber: document.getElementById('contact-whatsapp').value.trim(),
+        tickerItems: tickerLines
+      };
+
+      try {
+        await setDoc(doc(db, 'site_settings', SETTINGS_DOC_ID), data, { merge: true });
+        window.showToast('Settings saved successfully.', 'success');
+      } catch (err) {
+        window.showToast('Failed to save settings.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Settings';
+      }
+    }
+  </script>
+</body>
+</html>

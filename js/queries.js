@@ -1,5 +1,5 @@
 /* ============================================================
-   THUNDER MOTORS — Query / Support System
+   GET-BIKES — Query / Support System
    Handles customer queries via FormSubmit (email) + WhatsApp
    ============================================================ */
 
@@ -36,8 +36,21 @@ function initQueryChips() {
     });
   });
 
-  // Activate first chip by default
-  if (chips.length > 0) chips[0].click();
+  // Activate pre-selected service if redirected from Services page
+  const selectedService = localStorage.getItem('selected_service_query');
+  if (selectedService) {
+    const servicingChip = Array.from(chips).find(c => c.dataset.type === 'servicing');
+    if (servicingChip) {
+      servicingChip.click();
+      const msgArea = document.getElementById('q-message');
+      if (msgArea) {
+        msgArea.value = `I would like to schedule: ${selectedService}. Please contact me to confirm.`;
+      }
+    }
+    localStorage.removeItem('selected_service_query');
+  } else if (chips.length > 0) {
+    chips[0].click();
+  }
 }
 
 // ── STATION SELECT ─────────────────────────────────────────────
@@ -56,7 +69,7 @@ function initQueryTypePicker() {
       'servicing':     { type: 'Bike Servicing', label: 'servicing' },
       'home-delivery': { type: 'Home Delivery', label: 'home-delivery' },
       'station':       { type: 'On-Station Visit', label: 'station' },
-      'test-ride':     { type: 'Test Ride Booking', label: 'test-ride' },
+      'test-ride':     { type: 'Test Ride Request', label: 'test-ride' },
       'general':       { type: 'General Inquiry', label: 'general' }
     };
 
@@ -122,7 +135,7 @@ function initQueryForm() {
 
       if (result.success === 'true' || response.ok) {
         showSuccessState(successDiv, form);
-        window.showToast('Query sent to our email! We\'ll contact you soon. 📧', 'success');
+        window.showToast('Query sent to our email! Our manager will contact you shortly. 📧', 'success');
       } else {
         throw new Error('Failed to send');
       }
@@ -186,7 +199,7 @@ function buildWhatsAppMessage(data) {
     : `📍 *Preferred Station:* ${data.station || 'Not specified'}`;
 
   return `
-🏍️ *THUNDER MOTORS — Customer Query*
+🏍️ *GET-BIKES — Customer Query*
 ━━━━━━━━━━━━━━━━━━━━━
 👤 *Name:* ${data.name}
 📞 *Phone:* ${data.phone}

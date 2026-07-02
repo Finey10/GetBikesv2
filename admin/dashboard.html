@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Get-Bikes Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <img src="../assets/logo1.jpg" alt="Get-Bikes" class="sidebar-logo">
+    </div>
+    
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+      <a href="requests.html" class="nav-item">🔧 Service Requests</a>
+      <a href="dealership.html" class="nav-item">🤝 Dealership Apps</a>
+      <a href="feedback.html" class="nav-item">⭐ Feedback</a>
+      <a href="vehicles.html" class="nav-item">🏍️ Vehicles</a>
+      <a href="products.html" class="nav-item">🧥 Merch & Gear</a>
+      <a href="services.html" class="nav-item">⚙️ Services</a>
+      <a href="settings.html" class="nav-item">⚙️ Settings</a>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <div style="font-size: 0.8rem; color: var(--clr-muted); margin-bottom: 8px;" id="admin-user-email">
+        manager@getbikes.in
+      </div>
+      <button class="btn btn-outline btn-sm" style="width: 100%; border-color: rgba(255,255,255,0.1);" onclick="window.adminSignOut()">
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <header class="admin-header">
+      <div class="page-title" style="font-size: 1.4rem;">Manager Dashboard</div>
+      <div>
+        <a href="../index.html" target="_blank" class="btn btn-outline btn-sm" style="border-color: rgba(255,255,255,0.1);">View Live Site ↗</a>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      
+      <!-- Stats Overview -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🔔</div>
+          <div>
+            <div class="stat-val" id="stat-requests">--</div>
+            <div class="stat-label">New Service Requests</div>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon" style="background: rgba(0,200,83,0.1); color: #00E676;">🤝</div>
+          <div>
+            <div class="stat-val" id="stat-dealers">--</div>
+            <div class="stat-label">Pending Franchise Apps</div>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon" style="background: rgba(0,184,212,0.1); color: #00E5FF;">🏍️</div>
+          <div>
+            <div class="stat-val" id="stat-vehicles">--</div>
+            <div class="stat-label">Active Vehicles</div>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon" style="background: rgba(255,193,7,0.1); color: #FFC107;">⭐</div>
+          <div>
+            <div class="stat-val" id="stat-feedback">--</div>
+            <div class="stat-label">Reviews Pending Approval</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity Table -->
+      <div class="table-card">
+        <div class="table-header">
+          <h2 class="table-title">Recent Service Requests</h2>
+          <a href="requests.html" class="btn btn-outline btn-sm" style="border-color: rgba(255,255,255,0.1);">View All</a>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID / Date</th>
+              <th>Customer</th>
+              <th>Service</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="recent-requests-tbody">
+            <tr>
+              <td colspan="6" style="text-align: center; color: var(--clr-muted);">Loading data...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="toast" aria-live="polite" aria-label="Notifications"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="../js/firebase-config.js"></script>
+  <script type="module" src="js/admin-auth.js"></script>
+  <script type="module" src="js/admin-app.js"></script>
+  <script type="module">
+    import { db } from '../js/firebase-config.js';
+    import { collection, query, where, getDocs, orderBy, limit } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      loadStats();
+      loadRecentRequests();
+    });
+
+    async function loadStats() {
+      try {
+        // 1. New Service Requests
+        const qReq = query(collection(db, 'service_requests'), where('status', '==', 'received'));
+        const snapReq = await getDocs(qReq);
+        document.getElementById('stat-requests').textContent = snapReq.size;
+
+        // 2. Pending Dealership Apps
+        const qDealer = query(collection(db, 'dealership_applications'), where('status', '==', 'new'));
+        const snapDealer = await getDocs(qDealer);
+        document.getElementById('stat-dealers').textContent = snapDealer.size;
+
+        // 3. Active Vehicles
+        const qVeh = query(collection(db, 'vehicles'), where('active', '==', true));
+        const snapVeh = await getDocs(qVeh);
+        document.getElementById('stat-vehicles').textContent = snapVeh.size;
+
+        // 4. Feedback Pending Approval
+        const qFb = query(collection(db, 'feedback'), where('approved', '==', false));
+        const snapFb = await getDocs(qFb);
+        document.getElementById('stat-feedback').textContent = snapFb.size;
+      } catch (err) {
+        console.error("Error loading stats:", err);
+      }
+    }
+
+    async function loadRecentRequests() {
+      const tbody = document.getElementById('recent-requests-tbody');
+      try {
+        const q = query(collection(db, 'service_requests'), orderBy('createdAt', 'desc'), limit(5));
+        const snap = await getDocs(q);
+        
+        if (snap.empty) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--clr-muted);">No recent requests found.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = '';
+        snap.forEach(docSnap => {
+          const data = docSnap.data();
+          const tr = document.createElement('tr');
+          
+          let badgeClass = 'badge-new';
+          if (data.status === 'manager_contacted') badgeClass = 'badge-contacted';
+          else if (data.status === 'scheduled') badgeClass = 'badge-scheduled';
+          else if (data.status === 'completed') badgeClass = 'badge-completed';
+
+          tr.innerHTML = `
+            <td>
+              <div style="font-weight: 600; color: var(--clr-white);">${data.requestId}</div>
+              <div style="font-size: 0.8rem; color: var(--clr-muted);">${window.formatDate(data.createdAt)}</div>
+            </td>
+            <td>
+              <div>${data.customerName}</div>
+              <div style="font-size: 0.8rem; color: var(--clr-muted);">${data.phone}</div>
+            </td>
+            <td>${data.service || data.queryType || 'General'}</td>
+            <td>${data.location || 'N/A'}</td>
+            <td><span class="badge ${badgeClass}">${data.status.replace('_', ' ')}</span></td>
+            <td>
+              <a href="requests.html?id=${data.requestId}" class="btn-icon" title="View details">👁️</a>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (err) {
+        console.error("Error loading recent requests:", err);
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #FF3B30;">Error loading data.</td></tr>';
+      }
+    }
+  </script>
+</body>
+</html>

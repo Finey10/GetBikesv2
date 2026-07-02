@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get-Bikes Riding Essentials — Premium motorcycle gear, apparel, and safety equipment in Bangalore, Mysore, and Mandya.">
+  <title>Riding Essentials | Get-Bikes</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .essentials-hero {
+      padding: 140px 0 60px;
+      background: linear-gradient(135deg, rgba(255,106,0,0.1) 0%, rgba(18,18,18,1) 100%);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR (Injected) ──────────────────────────────────────── -->
+<nav id="navbar" aria-label="Main Navigation"></nav>
+
+<!-- ── HERO SECTION ───────────────────────────────────────────── -->
+<section class="essentials-hero">
+  <div class="container">
+    <span class="section-tag reveal" style="justify-content:center;">Gear Up</span>
+    <h1 class="section-title reveal">Riding <span class="gradient-text">Essentials</span></h1>
+    <p class="section-subtitle reveal" style="margin:0 auto;">
+      Authentic riding gear, safety equipment, and accessories. Premium quality for the ultimate riding experience.
+    </p>
+  </div>
+</section>
+
+<!-- ── ESSENTIALS GRID ────────────────────────────────────────── -->
+<section id="merchandise" aria-label="Riding Essentials Catalog" style="padding-top: 40px;">
+  <div class="container">
+    <div class="merch-grid" id="essentials-grid">
+      <!-- Populated by JavaScript -->
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER (Injected) ──────────────────────────────────────── -->
+<footer id="footer" role="contentinfo"></footer>
+
+<!-- ── FAB & TOAST ────────────────────────────────────────────── -->
+<div class="fab" aria-label="Quick actions">
+  <button class="fab-btn fab-whatsapp" id="fab-whatsapp" aria-label="Contact on WhatsApp" title="Chat on WhatsApp">💬</button>
+  <button class="fab-btn fab-scroll-top" id="fab-scroll-top" aria-label="Scroll to top" title="Back to top">↑</button>
+</div>
+<div id="toast" aria-live="polite" aria-label="Notifications"></div>
+
+<!-- ── SCRIPTS ────────────────────────────────────────────────── -->
+<script type="module" src="js/firebase-config.js"></script>
+<script type="module" src="js/data-service.js"></script>
+<script src="js/components.js"></script>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/pages/riding-essentials.js"></script>
+
+</body>
+</html>

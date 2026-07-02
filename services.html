@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get-Bikes — Premium motorcycle servicing in Bangalore, Mysore, and Mandya. Expert technicians, doorstep service, engine repairs, and EV maintenance.">
+  <meta name="keywords" content="bike repair Mysore, doorstep bike service Bangalore, motorcycle service Mandya, EV service, bike wash, Get-Bikes">
+  <title>Our Services | Get-Bikes — Premium Motorcycle Care</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .services-hero {
+      position: relative;
+      padding: 140px 0 80px 0;
+      background: linear-gradient(180deg, rgba(255, 106, 0, 0.05) 0%, rgba(5, 5, 5, 0) 100%);
+      text-align: center;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+      margin-bottom: 80px;
+    }
+    .service-card {
+      padding: 40px 30px;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--clr-orange), var(--clr-red));
+      opacity: 0.8;
+    }
+    .service-icon {
+      font-size: 3rem;
+      margin-bottom: 24px;
+      display: inline-block;
+      text-shadow: 0 0 20px rgba(255, 106, 0, 0.4);
+    }
+    .service-title {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--clr-white);
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+    .service-desc {
+      color: var(--clr-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .service-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+    .service-price {
+      font-family: var(--font-heading);
+      color: var(--clr-white);
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar (Injected by components.js) -->
+<nav id="navbar" aria-label="Main Navigation"></nav>
+
+<!-- Services Hero -->
+<section class="services-hero">
+  <div class="container">
+    <span class="section-tag reveal">Expert Care</span>
+    <h1 class="section-title reveal">Ride Without <span class="gradient-text">Limits</span></h1>
+    <p class="section-subtitle reveal" style="margin: 0 auto;">
+      From express doorstep tune-ups to major engine overhauls and EV diagnostics. Our expert technicians keep your ride in peak performance.
+    </p>
+  </div>
+</section>
+
+<!-- Services List -->
+<section class="services-list-sec">
+  <div class="container">
+    <div class="services-grid" id="services-grid">
+      <!-- Loaded dynamically from Firestore -->
+      <div class="merch-empty" style="grid-column: 1 / -1; min-height: 250px;">
+        <p>Initializing service catalog...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer (Injected by components.js) -->
+<footer id="footer" role="contentinfo"></footer>
+
+<!-- FAB (Floating Action Buttons) -->
+<div class="fab" aria-label="Quick actions">
+  <button class="fab-btn fab-whatsapp" id="fab-whatsapp" aria-label="Contact on WhatsApp" title="Chat on WhatsApp">💬</button>
+  <button class="fab-btn fab-scroll-top" id="fab-scroll-top" aria-label="Scroll to top" title="Back to top">↑</button>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast" aria-live="polite" aria-label="Notifications"></div>
+
+<!-- Scripts -->
+<script type="module" src="js/firebase-config.js"></script>
+<script type="module" src="js/data-service.js"></script>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+<script type="module" src="js/pages/services.js"></script>
+
+</body>
+</html>
